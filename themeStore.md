@@ -17,12 +17,12 @@ setThemeOnLoad only updates the store it has no visual effect on the theme.
 setThemeOnLoad should be called in your _layout.svelte (app one) in the following way:
 ```
 <script lang="ts">
- import { onMount } from 'svelte';
- import {themeStore} from "nekomata-ui"
+  import { onMount } from 'svelte';
+  import {themeStore} from "nekomata-ui"
 	
- onMount(() => {
-	themeStore.theme.setThemeOnLoad();
- });
+  onMount(() => {
+  	themeStore.theme.setThemeOnLoad();
+  });
 
 </script>
 ```
