@@ -48,3 +48,26 @@ Normal subscribe method from the svelte store.
 
 ### changeThemeKey(key String)
 Changes the localStorage key to what you want. default = "nekomata-ui-theme"
+
+## SSR (prevent flickering)
+Most theme switchers have a common problem you see a flash when you load the page.
+They use the onMount function that we use for the setThemeOnLoad() and also update theme there.
+This approach unfortunately always results a flash because we need to know the theme before the onMount
+
+We offer the following solution based on https://www.swyx.io/avoid-fotc/ (https://github.com/sw-yx)
+Place the following in your app _layout.svelte and replace 'nekomata-ui-theme' with your own key if you changed it.
+window.matchMedia('(prefers-color-scheme: dark)').matches will be added later.
+```
+<svelte:head>
+        <script>
+	(function() {
+	  let theme = localStorage.getItem('nekomata-ui-theme') 
+	  if (theme) {
+        document.documentElement.setAttribute('data-theme', theme)
+	  }
+	})()
+	</script>
+</svelte:head>
+```
+
+## CSS
