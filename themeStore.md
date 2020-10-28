@@ -71,3 +71,23 @@ window.matchMedia('(prefers-color-scheme: dark)').matches will be added later.
 ```
 
 ## CSS
+In switchTheme() we showed that we set data-theme in the html-tag: `<html lang="en" data-theme="dark">`
+This makes the following styling possible in app _layout.svelte file.
+We use css variables which can used through the hole application and when data-theme changes it simply grabs the variables matching that value.
+```
+<style>
+
+	:global(html) { <!-- "light" -->
+  		--main-bg-color: white;
+		--main-text-color: black;
+
+	}
+	:global(html[data-theme='dark']){
+		--main-bg-color: black;
+		--main-text-color: white;
+	}
+
+</style>
+```
+
+This page will be updated over time to explain things more clearly and feedback to improve this page is welcome. 
