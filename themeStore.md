@@ -13,3 +13,14 @@
 Sets the theme in the store based on information stored in the localStorage (key + "light"/"dark") if that is not the case it will check window.matchMedia('(prefers-color-scheme: dark)').matches and set "light"/"dark" based on the outcome.
 
 setThemeOnLoad only updates the store it has no visual effect on the theme.
+
+setThemeOnLoad should be called in your _layout.svelte (app one) in the following way:
+`<script lang="ts">
+ import { onMount } from 'svelte';
+ import {themeStore} from "nekomata-ui"
+	
+	onMount(() => {
+		themeStore.theme.setThemeOnLoad();
+	});
+
+</script>`
