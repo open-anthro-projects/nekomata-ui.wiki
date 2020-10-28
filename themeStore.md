@@ -45,3 +45,6 @@ Can be used in the following way:
 
 ### theme.subscribe()
 Normal subscribe method from the svelte store.
+
+### changeThemeKey(key String)
+Changes the localStorage key to what you want. default = "nekomata-ui-theme"
