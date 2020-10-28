@@ -1,11 +1,12 @@
 # themeStore:
 - For switching the theme from light to dark and the other way around.
-- Uses the Local Storage from the browser to store the state between visits.
-- Make the page load without visible theme switching onload (see flash going from light to dark)
+- Uses the localStorage from the browser to store the state between visits.
+- Make the page load without visible theme switching onload (see flash going from light to dark) see the SSR section.
+- Works with the <style></style> in your svelte file. see the CSS section for more information, 
 
 ## themeStore Functions:
 - theme.setThemeOnLoad()
-- theme.switchTheme()
+- theme.switchTheme
 - theme.subscribe()
 - changeThemeKey(key String)
 
@@ -26,3 +27,8 @@ setThemeOnLoad should be called in your _layout.svelte (app one) in the followin
 
 </script>
 ```
+
+### theme.switchTheme()
+Switches the theme from light to dark or the other way around.
+Updates the localStorage with light or dark
+Updates the HTML document with `<html lang="en" data-theme="dark">`
