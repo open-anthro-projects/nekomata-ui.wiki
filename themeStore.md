@@ -42,3 +42,6 @@ Can be used in the following way:
     Change the theme
 </button>
 ```
+
+### theme.subscribe()
+Normal subscribe method from the svelte store.
