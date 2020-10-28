@@ -31,4 +31,14 @@ setThemeOnLoad should be called in your _layout.svelte (app one) in the followin
 ### theme.switchTheme()
 Switches the theme from light to dark or the other way around.
 Updates the localStorage with light or dark
-Updates the HTML document with `<html lang="en" data-theme="dark">`
+Updates the HTML tag `<html lang="en">` document with data-theme="dark" to: `<html lang="en" data-theme="dark">`
+Can be used in the following way:
+```
+<script lang="ts">
+  import {themeStore} from "nekomata-ui"
+</script>
+
+<button on:click={themeStore.theme.switchTheme}>
+    Change the theme
+</button>
+```
