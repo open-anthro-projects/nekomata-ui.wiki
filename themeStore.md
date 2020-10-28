@@ -15,7 +15,7 @@ Sets the theme in the store based on information stored in the localStorage (key
 setThemeOnLoad only updates the store it has no visual effect on the theme.
 
 setThemeOnLoad should be called in your _layout.svelte (app one) in the following way:
-`
+```
 <script lang="ts">
  import { onMount } from 'svelte';
  import {themeStore} from "nekomata-ui"
@@ -25,4 +25,4 @@ setThemeOnLoad should be called in your _layout.svelte (app one) in the followin
  });
 
 </script>
-`
+```
