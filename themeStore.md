@@ -56,19 +56,18 @@ This approach unfortunately always results a flash because we need to know the t
 
 We offer the following solution based on https://www.swyx.io/avoid-fotc/ (https://github.com/sw-yx)
 Place the following in your app _layout.svelte and replace 'nekomata-ui-theme' with your own key if you changed it.
-window.matchMedia('(prefers-color-scheme: dark)').matches will be added later.
 ```
 <svelte:head>
         <script>
-	(function() {
-	  let theme = localStorage.getItem('nekomata-ui-theme') 
-	  if (theme === "dark" || theme === "light" ) {
-		document.documentElement.setAttribute('data-theme', theme)
-	  } else {
+	  (function() {
+	    let theme = localStorage.getItem('nekomata-ui-theme') 
+	    if (theme === "dark" || theme === "light" ) {
+	       	document.documentElement.setAttribute('data-theme', theme)
+	    } else {
 		theme = window.matchMedia('(prefers-color-scheme: dark)').matches ? "dark" : "light"
 		document.documentElement.setAttribute('data-theme', theme)
-	  } 
-	})()
+	    } 
+	  })()
 	</script>
 </svelte:head>
 ```
