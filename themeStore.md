@@ -79,7 +79,7 @@ We use css variables which can used through the hole application and when data-t
 ```
 <style>
 
-	:global(html) { <!-- "light" -->
+	:global(html[data-theme='light']) {
   		--main-bg-color: white;
 		--main-text-color: black;
 
