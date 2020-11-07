@@ -64,7 +64,10 @@ window.matchMedia('(prefers-color-scheme: dark)').matches will be added later.
 	  let theme = localStorage.getItem('nekomata-ui-theme') 
 	  if (theme) {
         document.documentElement.setAttribute('data-theme', theme)
-	  }
+	  } else {
+		theme = window.matchMedia('(prefers-color-scheme: dark)').matches ? "dark" : "light"
+		document.documentElement.setAttribute('data-theme', theme)
+	  } 
 	})()
 	</script>
 </svelte:head>
