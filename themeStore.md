@@ -74,7 +74,7 @@ Place the following in your app _layout.svelte and replace 'nekomata-ui-theme' w
 
 ## CSS
 In switchTheme() we showed that we set data-theme in the html-tag: `<html lang="en" data-theme="dark">`
-This makes the following styling possible in app _layout.svelte file.
+This makes the following styling possible in the app _layout.svelte file.
 We use css variables which can used through the hole application and when data-theme changes it simply grabs the variables matching that value.
 ```
 <style>
